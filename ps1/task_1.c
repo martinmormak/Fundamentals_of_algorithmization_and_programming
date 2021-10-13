@@ -13,7 +13,10 @@ int main()
         turn_left();
     }
     find_beeper();
-    turn_right();
+    while(not_facing_west())
+    {
+        turn_left();
+    }
     turn_off();
     return 0;
 }

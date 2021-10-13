@@ -49,11 +49,15 @@ void find_beeper()
     }
     else
     {
-        pick_beeper();
-        turn_round();
+       pick_beeper();
+       turn_round();
     }
-
+    
     if(front_is_clear() && right_is_blocked())
+    {
+        step();
+    }
+    else if(front_is_clear() && right_is_clear() && left_is_blocked())
     {
         step();
     }

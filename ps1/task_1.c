@@ -42,7 +42,10 @@ void find_beeper()
        turn_right();
        step();
     }
-
+    if(front_is_blocked() && right_is_blocked() && left_is_clear())
+    {
+        turn_left();
+    }
     if(front_is_blocked() && right_is_blocked() && left_is_blocked())
     {
         turn_round();
@@ -60,7 +63,10 @@ void find_beeper()
     {
         turn_round();
     }
-
+    if(front_is_blocked() && left_is_blocked() && right_is_clear())
+    {
+        turn_right();
+    }
     if(front_is_clear() && left_is_blocked())
     {
         step();

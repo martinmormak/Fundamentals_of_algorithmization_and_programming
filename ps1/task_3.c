@@ -16,7 +16,7 @@ int main(){
     turn_left();
     put_line();
     turn_round();
-    sort();
+    //sort();
     while(front_is_clear())
     {
         step();

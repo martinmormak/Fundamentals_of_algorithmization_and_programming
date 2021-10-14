@@ -77,10 +77,10 @@ void colect_line()
         }
         if(no_beepers_present())
         {
-            break;
             turn_left();
             step();
             turn_left();
+            break;
         }
         if(front_is_blocked() && right_is_blocked())
         {

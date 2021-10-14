@@ -11,14 +11,18 @@ int main(){
     set_step_delay(100);
     turn_on("task_3.kw");
     colect_line();
-    turn_left();
-    step();
-    turn_left();
     put_line();
-    turn_round();
-    //sort();
+    while(not_facing_west())
+    {
+        turn_left();
+    }
+    sort();
     while(front_is_clear())
     {
+        if(beepers_present() && right_is_clear())
+        {
+            sort();
+        }
         step();
     }
     turn_round();
@@ -74,6 +78,14 @@ void colect_line()
         if(no_beepers_present())
         {
             break;
+            turn_left();
+            step();
+            turn_left();
+        }
+        if(front_is_blocked() && right_is_blocked())
+        {
+            turn_round();
+            break;
         }
         next_line();
     }
@@ -128,9 +140,16 @@ void sort()
             do
             {
                 step();
-            }while(beepers_present());
-            turn_round();
-            step();
+            }while(beepers_present() && front_is_clear());
+            if(beepers_present())
+            {
+                turn_round();
+            }
+            else
+            {
+                turn_round();
+                step();
+            }
             while(beepers_present())
             {
                 while(beepers_present())
@@ -143,36 +162,56 @@ void sort()
             step();
             turn_right();
         }
-        if(beepers_in_bag() && right_is_blocked())
+        while(beepers_in_bag())
         {
-            turn_left();
-            do
+            if(beepers_in_bag() && right_is_blocked())
             {
-                put_beeper();
-                step();
-            }while(beepers_in_bag());
-            turn_round();
-            while(front_is_clear())
-            {
+                turn_left();
+                do
+                {
+                    put_beeper();
+                    if(front_is_clear())
+                    {
+                        step();
+                    }
+                }while(beepers_in_bag());
+                turn_round();
+                while(front_is_clear())
+                {
+                    while(beepers_present())
+                    {
+                        pick_beeper();
+                    }
+                    if(beepers_in_bag())
+                    {
+                        put_beeper();
+                    }
+                    step();
+                }
                 while(beepers_present())
                 {
                     pick_beeper();
                 }
                 if(beepers_in_bag())
                 {
-                    put_beeper();
-                }
-                step();
-            }
-            while(beepers_present())
-            {
-                pick_beeper();
-            }
-            if(beepers_in_bag())
-            {
                 put_beeper();
+                }
+                turn_left();
+                if(no_beepers_in_bag())
+                {
+                    while(not_facing_east())
+                    {
+                        turn_round();
+                    }
+                    while(front_is_clear())
+                    {
+                        step();
+                    }
+                    turn_round();
+                    break;
+                }
             }
-            turn_left();
+            step();
         }
         step();
     }

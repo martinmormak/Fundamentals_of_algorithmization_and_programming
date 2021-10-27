@@ -12,7 +12,7 @@ int array_max(const int[], const int);
 unsigned long special_counter(const int[], const int);
 int special_numbers(const int[], const int, int[]);
 
-/*int main ()
+int main ()
 {
     //printf("%.4f\n", lift_a_car(4, 90, 1650));
     //printf("%.4f\n", unit_price(5.63, 20, 200));
@@ -37,7 +37,7 @@ int special_numbers(const int[], const int, int[]);
     //}
     //printf("\n");
     return 0;
-}*/
+}
 
 float lift_a_car(const int stick_length, const int human_weight, const int car_weight)
 {

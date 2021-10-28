@@ -6,7 +6,7 @@ float unit_price(const float, const int, const int);
 int collatz(const int);
 int opposite_number(const int, const int);
 void counter(const int[], const int, int[2]);
-unsigned long sum_squared(const int);
+unsigned long long sum_squared(const int);
 int array_min(const int[], const int);
 int array_max(const int[], const int);
 unsigned long special_counter(const int[], const int);
@@ -22,7 +22,7 @@ int main ()
     //int result_array[2];
     //counter(input_array, 5, result_array);
     //printf("%d %d\n", result_array[0], result_array[1]);
-    //printf("%lu\n", sum_squared(33));
+    //printf("%llu\n", sum_squared(31));
     //int input_array[] = {1,2,3,4,5};
     //printf("%d\n", array_min(input_array, 5));
     //printf("%d\n", array_max(input_array, 5));
@@ -91,7 +91,6 @@ int collatz(const int number)
     }
     return count;
 }
-
 int opposite_number(const int n, const int number)
 {
     int half=n/2;
@@ -125,43 +124,21 @@ void counter(const int input_array[], const int array_size, int result_array[2])
     return;
 }
 
-unsigned long sum_squared(const int line)
+unsigned long long sum_squared(const int line)
 {
-    /*unsigned long long*/long double sum=0;
-    /*unsigned long long*/long double combinations=0;
-    for(unsigned long i=0; i<=line; i++)
+    unsigned long long sum=1;
+    unsigned long long num=1;
+    unsigned long long help_number=0;
+    for(unsigned long index=0; index<=line; index++)
     {
-        /*unsigned long long m=1;
-        unsigned long long c=1;
-        long long a;
-        long long b;
-        for(a=line; a>line-i;a--)
-        {
-            c=c*a;
-        }
-        for(b=1;b<=i;b++)
-        {
-            m=m*b;
-        }
-        printf("%llu\t-\t%llu\t=\t%llu\n",c,m,c/m);
-        combinations=c/m;*/
-        combinations=tgamma(i+1)*tgamma(line-i+1);
-        //printf("%Lf\t-\t",combinations);
-        combinations=tgamma(line+1)/combinations;
-        /*int ten_combinations=combinations*10;
-        int comb=combinations;
-        //printf("%Lf\t-\t",combinations);
-        if(ten_combinations-comb*10<5)
-        {
-            combinations=comb;
-        }
-        else
-        {
-            combinations=comb+1;
-        }
-        printf("%d\t-\t",comb);*/
-        sum=sum+pow(round(combinations),2);
-        //printf("%Lf\t=\t%Lf\n",combinations,sum);
+        /*num=tgamma(line+1)/tgamma(index+1)/tgamma(line-index+1);
+        printf("%llu; ",num);
+        help_number=num*num;
+        sum=sum+help_number;*/
+        num=num*(line-index)/(index+1);
+        //printf("%llu; ",num);
+        help_number=num*num;
+        sum=sum+help_number;
     }
     return sum;
 }

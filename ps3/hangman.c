@@ -90,7 +90,7 @@ void get_available_letters(const char letters_guessed[], char available_letters[
 
 void hangman(const char secret[])
 {
-    printf("Welcome to the game, Hangman!\nI am thinking of a word that is 7 letters long.\n");
+    printf("Welcome to the game, Hangman!\nI am thinking of a word that is %ld letters long.\n",strlen(secret));
     //printf("%s\n",secret);
     //char available_letters[26];
     char letters_guessed[100/*strlen(secret)*/]={0};

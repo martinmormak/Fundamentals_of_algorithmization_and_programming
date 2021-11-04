@@ -200,7 +200,6 @@ void hangman(const char secret[])
                         break;
                     }
                 }
-                printf("%s",letters_guessed);
                 if(strlen(letters_guessed)>1)
                 {
                     for(int i=0;i<strlen(letters_guessed)-1;i++)

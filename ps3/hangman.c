@@ -247,7 +247,7 @@ void hangman(const char secret[])
             else
             {
                 round++;
-                printf("Oops! You've already guessed that letter:");
+                printf("Oops! %c is not a valid letter:",input[0]);
                 for(int i=0;i<strlen(guessed_word);i++)
                 {
                     printf(" %c",guessed_word[i]);

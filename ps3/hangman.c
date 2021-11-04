@@ -37,6 +37,10 @@ int get_word(char secret[]){
 
 int is_word_guessed(const char secret[], const char letters_guessed[])
 {
+    if(strlen(letters_guessed)<1)
+    {
+        return 0;
+    }
     for(int i=0;i<strlen(secret);i++)
     {
         for(int x=0;x<strlen(letters_guessed);x++)
@@ -94,13 +98,14 @@ void hangman(const char secret[])
     //printf("%s\n",secret);
     //char available_letters[26];
     char letters_guessed[100/*strlen(secret)*/]={0};
-    char guessed_word[/*100*/strlen(secret)];
-    char guessed_word_2[strlen(secret)];
+    char guessed_word[/*100*/strlen(secret)*2];
+    char guessed_word_2[strlen(secret)*2];
     char input[100];
     int round=8;
     //printf("%ld\n",strlen(secret));
     //strncpy(guessed_word, secret, strlen(secret));
     //printf("%s\n",guessed_word);
+    printf("-------------\n");
     for(int q=0;q<strlen(secret);q++)
     {
         guessed_word[q]='_';
@@ -113,84 +118,137 @@ void hangman(const char secret[])
     {
         char available_letters[26]={0};
         get_available_letters(letters_guessed,available_letters);
-        printf("-------------\nYou have %d guesses left.\nAvailable letters: %s\nPlease guess a letter: ",round,available_letters);
+        printf("You have %d guesses left.\nAvailable letters: %s\nPlease guess a letter: ",round,available_letters);
         //fgets(input,strlen(secret),stdin);
         scanf("%s",input);
         while(getchar()!='\n');
         int w=0;
         if(strlen(input)==1)
         {
-            if(input[0]>='A'&&input[0]<='Z')
+            if(input[0]>='a'&&input[0]<='z')
             {
-                input[0]=tolower(input[0]);//https://www.programiz.com/c-programming/library-function/ctype.h/tolower
                 strcat(letters_guessed, input);
                 get_guessed_word(secret,letters_guessed,guessed_word);
-                //letters_guessed=letters_guessed+input;
-                for(int i=0;i<strlen(letters_guessed)-1;i++)
+                for(int r=0;r<strlen(secret);r++)
                 {
-                    if(letters_guessed[i]==letters_guessed[strlen(letters_guessed)-1])
+                    if(secret[r]==input[0])
                     {
                         round++;
-                        w=strlen(guessed_word);
-                        printf("Oops! You've already guessed that letter: %s\n",guessed_word);
                         break;
                     }
                 }
-                //printf("%s\t%s\n",guessed_word,guessed_word_2);
+                if(strlen(letters_guessed)>1)
+                {
+                    for(int i=0;i<strlen(letters_guessed)-1;i++)
+                    {
+                        if(letters_guessed[i]==letters_guessed[strlen(letters_guessed)-1])
+                        {
+                            round++;
+                            w=strlen(guessed_word);
+                            printf("Oops! You've already guessed that letter:");
+                            for(int i=0;i<strlen(guessed_word);i++)
+                            {
+                                printf(" %c",guessed_word[i]);
+                            }
+                            printf("\n");
+                            break;
+                        }
+                    }
+                }
                 while(w<strlen(guessed_word))
                 {
                     if(guessed_word[w]==guessed_word_2[w]&&w==strlen(guessed_word)-1)
                     {
-                        printf("Oops! That letter is not in my word: %s\n",guessed_word);
+                        printf("Oops! That letter is not in my word:");
+                        for(int i=0;i<strlen(guessed_word);i++)
+                        {
+                            printf(" %c",guessed_word[i]);
+                        }
+                        printf("\n");
+                        break;
                     }
                     else if(guessed_word[w]!=guessed_word_2[w])
                     {
-                        printf("Good guess: %s\n",guessed_word);
+                        printf("Good guess:");
+                        for(int i=0;i<strlen(guessed_word);i++)
+                        {
+                            printf(" %c",guessed_word[i]);
+                        }
+                        printf("\n");
                         break;
                     }
                     w++;
                 }
                 strncpy(guessed_word_2, guessed_word, strlen(guessed_word));
                 guessed_word_2[strlen(guessed_word)]='\0';
-                //printf("%s\n",letters_guessed);
             }
-            else if(input[0]>='a'&&input[0]<='z')
+            else if(input[0]>='A'&&input[0]<='Z')
             {
+                input[0]=tolower(input[0]);
                 strcat(letters_guessed, input);
                 get_guessed_word(secret,letters_guessed,guessed_word);
-                //letters_guessed=letters_guessed+input;
-                for(int i=0;i<strlen(letters_guessed)-1;i++)
+                for(int r=0;r<strlen(secret);r++)
                 {
-                    if(letters_guessed[i]==letters_guessed[strlen(letters_guessed)-1])
+                    if(secret[r]==input[0])
                     {
                         round++;
-                        w=strlen(guessed_word);
-                        printf("Oops! You've already guessed that letter: %s\n",guessed_word);
                         break;
                     }
                 }
-                //printf("%s\t%s\n",guessed_word,guessed_word_2);
+                printf("%s",letters_guessed);
+                if(strlen(letters_guessed)>1)
+                {
+                    for(int i=0;i<strlen(letters_guessed)-1;i++)
+                    {
+                        if(letters_guessed[i]==letters_guessed[strlen(letters_guessed)-1])
+                        {
+                            round++;
+                            w=strlen(guessed_word);
+                            printf("Oops! You've already guessed that letter:");
+                            for(int i=0;i<strlen(guessed_word);i++)
+                            {
+                                printf(" %c",guessed_word[i]);
+                            }
+                            printf("\n");
+                            break;
+                        }
+                    }
+                }
                 while(w<strlen(guessed_word))
                 {
                     if(guessed_word[w]==guessed_word_2[w]&&w==strlen(guessed_word)-1)
                     {
-                        printf("Oops! That letter is not in my word: %s\n",guessed_word);
+                        printf("Oops! That letter is not in my word:");
+                        for(int i=0;i<strlen(guessed_word);i++)
+                        {
+                            printf(" %c",guessed_word[i]);
+                        }
+                        printf("\n");
+                        break;
                     }
                     else if(guessed_word[w]!=guessed_word_2[w])
                     {
-                        printf("Good guess: %s\n",guessed_word);
+                        printf("Good guess:");
+                        for(int i=0;i<strlen(guessed_word);i++)
+                        {
+                            printf(" %c",guessed_word[i]);
+                        }
+                        printf("\n");
                         break;
                     }
                     w++;
                 }
                 strncpy(guessed_word_2, guessed_word, strlen(guessed_word));
-                guessed_word_2[strlen(guessed_word)]='\0';
-                //printf("%s\n",letters_guessed);
-            }
-            else if(input[0]<'a'||input[0]>'z')
+                guessed_word_2[strlen(guessed_word)]='\0';            }
+            else
             {
                 round++;
-                printf("Oops! '%s' is not valid letter: %s\ni",input,guessed_word);
+                printf("Oops! You've already guessed that letter:");
+                for(int i=0;i<strlen(guessed_word);i++)
+                {
+                    printf(" %c",guessed_word[i]);
+                }
+                printf("\n");
             }
         }
         else
@@ -198,8 +256,8 @@ void hangman(const char secret[])
             strncpy(guessed_word, input, strlen(input));//https://stackoverflow.com/questions/16645583/how-to-copy-a-char-array-in-c
             break;
         }
-        /*printf("%d\n",*/is_word_guessed(secret,letters_guessed)/*)*/;
-        round--;
+        /*printf("%d\n",*/is_word_guessed(secret,letters_guessed)/*)*/;        round--;
+        printf("-------------\n");
     }
     if(strlen(guessed_word)==strlen(secret))
     {
@@ -207,18 +265,18 @@ void hangman(const char secret[])
         {
             if(guessed_word[i]!=secret[i])
             {
-                printf("-------------\nSorry, bad guess. The word was %s.\n",secret);
+                printf("Sorry, bad guess. The word was %s.\n",secret);
                 return;
             }
             else if(i==strlen(secret)-1)
             {
-                printf("-------------\nCongratulations, you won!\n");
+                printf("Congratulations, you won!\n");
             }
         }
     }
     else
     {
-        printf("-------------\nSorry, bad guess. The word was %s.\n",secret);
+        printf("Sorry, bad guess. The word was %s.\n",secret);
     }
     //printf("%d\n",is_word_guessed(secret,letters_guessed));
 }

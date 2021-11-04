@@ -60,6 +60,7 @@ int is_word_guessed(const char secret[], const char letters_guessed[])
 
 void get_guessed_word(const char secret[], const char letters_guessed[], char guessed_word[])
 {
+    guessed_word[strlen(secret)]='\0';
     for(int i=0;i<strlen(secret);i++)
     {
         for(int x=0;x<strlen(letters_guessed);x++)

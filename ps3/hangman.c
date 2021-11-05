@@ -161,19 +161,9 @@ void hangman(const char secret[])
                                 printf(" %c",guessed_word[i]);
                             }
                             printf("\n");
-                            //q=strlen(secret);
                             break;
                         }
-                        //q=0;
                     }
-                    /*for(int r=q;r<strlen(secret);r++)
-                    {
-                        if(secret[r]==input[0])
-                        {
-                            round++;
-                            break;
-                        }
-                    }*/
                 }
                 while(w<strlen(guessed_word))
                 {
@@ -189,6 +179,7 @@ void hangman(const char secret[])
                     }
                     else if(guessed_word[w]!=guessed_word_2[w])
                     {
+                        round++;
                         printf("Good guess:");
                         for(int i=0;i<strlen(guessed_word);i++)
                         {
@@ -229,19 +220,9 @@ void hangman(const char secret[])
                                 printf(" %c",guessed_word[i]);
                             }
                             printf("\n");
-                            //q=strlen(secret);
                             break;
                         }
-                        //q=0;
                     }
-                    /*for(int r=q;r<strlen(secret);r++)
-                    {
-                        if(secret[r]==input[0])
-                        {
-                            round++;
-                            break;
-                        }
-                    }*/
                 }
                 while(w<strlen(guessed_word))
                 {
@@ -257,6 +238,7 @@ void hangman(const char secret[])
                     }
                     else if(guessed_word[w]!=guessed_word_2[w])
                     {
+                        round++;
                         printf("Good guess:");
                         for(int i=0;i<strlen(guessed_word);i++)
                         {

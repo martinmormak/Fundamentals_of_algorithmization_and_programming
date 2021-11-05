@@ -12,6 +12,7 @@ int main()
     get_guessed_word("vitalizing", "",result);
     printf("%s\n%ld\n",result,strlen(result));*/
     /*printf("%d\n",*/get_word(secret)/*)*/;
+    //printf("%s\n",secret);
     hangman(secret);
     return 0;
 }

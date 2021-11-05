@@ -264,7 +264,19 @@ void hangman(const char secret[])
             strncpy(guessed_word, input, strlen(input));//https://stackoverflow.com/questions/16645583/how-to-copy-a-char-array-in-c
             break;
         }
-        /*printf("%d\n",*/is_word_guessed(secret,letters_guessed)/*)*/;        round--;
+        /*printf("%d\n",*/is_word_guessed(secret,letters_guessed)/*)*/;
+        round--;
+        for(int i=0;i<strlen(guessed_word);i++)
+        {
+            if(guessed_word[i]=='_')
+            {
+                continue;
+            }
+            else if(guessed_word[i]!='_'&&i==strlen(guessed_word+1))
+            {
+                round=0;
+            }
+        }
         printf("-------------\n");
     }
     if(strlen(guessed_word)==strlen(secret))

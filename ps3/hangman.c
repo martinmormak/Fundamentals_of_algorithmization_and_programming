@@ -270,7 +270,7 @@ void hangman(const char secret[])
         {
             if(guessed_word[i]=='_')
             {
-                continue;
+                i=strlen(guessed_word);
             }
             else if(guessed_word[i]!='_'&&i==strlen(guessed_word+1))
             {

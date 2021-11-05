@@ -60,6 +60,10 @@ int is_word_guessed(const char secret[], const char letters_guessed[])
 
 void get_guessed_word(const char secret[], const char letters_guessed[], char guessed_word[])
 {
+    for(int i=0;i<strlen(guessed_word);i++)
+    {
+        guessed_word[i]='_';
+    }
     guessed_word[strlen(secret)]='\0';
     for(int i=0;i<strlen(secret);i++)
     {
@@ -247,7 +251,7 @@ void hangman(const char secret[])
             else
             {
                 round++;
-                printf("Oops! %c is not a valid letter:",input[0]);
+                printf("Oops! '%c' is not a valid letter:",input[0]);
                 for(int i=0;i<strlen(guessed_word);i++)
                 {
                     printf(" %c",guessed_word[i]);
@@ -269,7 +273,14 @@ void hangman(const char secret[])
         {
             if(guessed_word[i]!=secret[i])
             {
-                printf("Sorry, bad guess. The word was %s.\n",secret);
+                if(round<1)
+                {
+                    printf("Sorry, you ran out of guesses. The word was %s.\n",secret);
+                }
+                else
+                {
+                    printf("Sorry, bad guess. The word was %s.\n",secret);
+                }
                 return;
             }
             else if(i==strlen(secret)-1)
@@ -280,7 +291,14 @@ void hangman(const char secret[])
     }
     else
     {
-        printf("Sorry, bad guess. The word was %s.\n",secret);
+        if(round<1)
+        {
+            printf("Sorry, you ran out of guesses. The word was %s.\n",secret);
+        }
+        else
+        {
+            printf("Sorry, bad guess. The word was %s.\n",secret);
+        }
     }
     //printf("%d\n",is_word_guessed(secret,letters_guessed));
 }

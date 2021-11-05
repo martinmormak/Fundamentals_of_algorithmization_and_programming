@@ -132,20 +132,21 @@ void hangman(const char secret[])
         scanf("%s",input);
         while(getchar()!='\n');
         int w=0;
+        //int q=0;
         if(strlen(input)==1)
         {
             if(input[0]>='a'&&input[0]<='z')
             {
                 strcat(letters_guessed, input);
                 get_guessed_word(secret,letters_guessed,guessed_word);
-                for(int r=0;r<strlen(secret);r++)
+                /*for(int r=0;r<strlen(secret);r++)
                 {
                     if(secret[r]==input[0])
                     {
                         round++;
                         break;
                     }
-                }
+                }*/
                 if(strlen(letters_guessed)>1)
                 {
                     for(int i=0;i<strlen(letters_guessed)-1;i++)
@@ -160,9 +161,19 @@ void hangman(const char secret[])
                                 printf(" %c",guessed_word[i]);
                             }
                             printf("\n");
+                            //q=strlen(secret);
                             break;
                         }
+                        //q=0;
                     }
+                    /*for(int r=q;r<strlen(secret);r++)
+                    {
+                        if(secret[r]==input[0])
+                        {
+                            round++;
+                            break;
+                        }
+                    }*/
                 }
                 while(w<strlen(guessed_word))
                 {
@@ -196,14 +207,14 @@ void hangman(const char secret[])
                 input[0]=tolower(input[0]);
                 strcat(letters_guessed, input);
                 get_guessed_word(secret,letters_guessed,guessed_word);
-                for(int r=0;r<strlen(secret);r++)
+                /*for(int r=0;r<strlen(secret);r++)
                 {
                     if(secret[r]==input[0])
                     {
                         round++;
                         break;
                     }
-                }
+                }*/
                 if(strlen(letters_guessed)>1)
                 {
                     for(int i=0;i<strlen(letters_guessed)-1;i++)
@@ -218,9 +229,19 @@ void hangman(const char secret[])
                                 printf(" %c",guessed_word[i]);
                             }
                             printf("\n");
+                            //q=strlen(secret);
                             break;
                         }
+                        //q=0;
                     }
+                    /*for(int r=q;r<strlen(secret);r++)
+                    {
+                        if(secret[r]==input[0])
+                        {
+                            round++;
+                            break;
+                        }
+                    }*/
                 }
                 while(w<strlen(guessed_word))
                 {

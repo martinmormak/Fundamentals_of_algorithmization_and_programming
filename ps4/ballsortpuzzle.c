@@ -98,19 +98,19 @@ void game_field(const int rows, const int columns, char field[rows][columns])
     printf("\n\n\n");
     for(int y=0;y<rows;y++)
     {
-        printf(" %d |",y+1);
+        printf(" |");
         for(int x=0;x<columns;x++)
         {
             printf(" %c |",field[y][x]);
         }
         printf("\n");
     }
-    printf("    ");
+    printf("  ");
     for(int i=0;i<columns;i++)
     {
         printf("--- ");
     }
-    printf("\n    ");
+    printf("\n  ");
     for(int i=0;i<columns;i++)
     {
         printf(" %i  ",i+1);
@@ -127,14 +127,14 @@ void ball_sort_puzzle()
     int y=0;
     do
     {
-        printf("Enter the number of rows.\nYou can choose from this interval <4;9>: ");
+        printf("Enter the number of rows.\nYou can choose from this interval <4;10>: ");
         scanf("%d",&rows);
-    }while(rows<4||rows>9);
+    }while(rows<4||rows>10);
     do
     {
-    printf("Enter the number of columns.\nYou can choose from this interval <4;9>: ");
+    printf("Enter the number of columns.\nYou can choose from this interval <4;10>: ");
     scanf("%d",&columns);
-    }while(columns<4||columns>9);
+    }while(columns<4||columns>10);
     char field[rows][columns];
     for(int i=0;i<rows;i++)
     {

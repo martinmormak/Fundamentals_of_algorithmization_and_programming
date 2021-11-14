@@ -9,6 +9,13 @@ void generator(const int rows, const int columns, char field[rows][columns])
     srand(time(0));
     int free1;
     int free2;
+    for(int i=0;i<columns;i++)
+    {
+        for(int x=0;x<rows;x++)
+        {
+            field[x][i]=' ';
+        }
+    }
     free1=rand()%(columns-1)+0;
     do
     {
@@ -20,6 +27,17 @@ void generator(const int rows, const int columns, char field[rows][columns])
         for(int q=0;q<rows;q++)
         {
             int x;
+            int y;
+            do
+            {
+                do
+                {
+                    x=rand()%(columns)+0;
+                }while(x==free1||x==free2);
+                y=rand()%(rows)+0;
+            }while(field[y][x]!=' ');
+            field[y][x]=(char)(33+i);
+            /*int x;
             do
             {
                 x=rand()%(columns)+0;
@@ -32,13 +50,15 @@ void generator(const int rows, const int columns, char field[rows][columns])
             else
             {
                 q--;
-            }
+            }*/
         }
     }
 }
 
 void down_possible(const int rows, const int columns, char field[rows][columns], int x, int y)
 {
+    x--;
+    y--;
     int a=0;
     int b=rows-1;
     while(field[a][x]==' ')
@@ -127,9 +147,9 @@ void ball_sort_puzzle()
     int y=0;
     do
     {
-        printf("Enter the number of rows.\nYou can choose from this interval <4;10>: ");
+        printf("Enter the number of rows.\nYou can choose from this interval <3;10>: ");
         scanf("%d",&rows);
-    }while(rows<4||rows>10);
+    }while(rows<3||rows>10);
     do
     {
     printf("Enter the number of columns.\nYou can choose from this interval <4;10>: ");
@@ -159,8 +179,6 @@ void ball_sort_puzzle()
             printf("Where I can put this character:");
             scanf("%d",&y);
         }while(y<1||y>columns||x==y);
-        x--;
-        y--;
         system("clear");
         down_possible(rows,columns,field,x,y);
         /*if(check(rows,columns,field))

@@ -1,0 +1,56 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(int argc, char *argv[])
+{
+    if(argc<2)
+    {
+        printf("Not enought arguments!\n");
+        return 1;
+    }
+    FILE *fp = fopen(argv[1],"r");
+    if(fp==NULL)
+    {
+        fprintf(stderr, "Error opening file %s!\n",argv[2]);
+        exit(EXIT_FAILURE);
+    }
+    char buffer[6];
+    int count=48;
+    for(int i=0;i<6;i++)
+    {
+        buffer[i]=getc(fp);
+    }
+    while(buffer[5]!=EOF)
+    {
+        if(buffer[0]=='a'||buffer[0]=='A')
+        {
+            if(buffer[1]=='n'||buffer[1]=='N')
+            {
+                if(buffer[2]=='a'||buffer[2]=='A')
+                {
+                    if(buffer[3]=='n'||buffer[3]=='N')
+                    {
+                        if(buffer[4]=='a'||buffer[4]=='A')
+                        {
+                            if(buffer[5]=='s'||buffer[5]=='S')
+                            {
+                                count++;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        for(int i=0;i<5;i++)
+        {
+            buffer[i]=buffer[i+1];
+        }
+        buffer[5]=getc(fp);
+    }
+    char c= count;
+    fclose(fp);
+    FILE *fpp = fopen(argv[1],"w");
+    fputc(c,fpp);
+    fclose(fpp);
+    //printf("%d",count);
+}

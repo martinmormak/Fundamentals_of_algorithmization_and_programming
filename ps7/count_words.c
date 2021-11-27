@@ -18,7 +18,7 @@ int main(int argc, char *argv[])
     int count=48;
     for(int i=0;i<6;i++)
     {
-        buffer[i]=getc(fp);
+        buffer[i]=fgetc(fp);
     }
     while(buffer[5]!=EOF)
     {
@@ -45,7 +45,7 @@ int main(int argc, char *argv[])
         {
             buffer[i]=buffer[i+1];
         }
-        buffer[5]=getc(fp);
+        buffer[5]=fgetc(fp);
     }
     char c= count;
     fclose(fp);

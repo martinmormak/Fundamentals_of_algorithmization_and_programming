@@ -25,7 +25,7 @@ int main(int argc, char *argv[])
     {
         for(int i=0;i<50;i++)
         {
-            buffer[i]=getc(fpi);
+            buffer[i]=fgetc(fpi);
             if(buffer[i]==' ')
             {
                 buffer[i]='\0';
@@ -42,7 +42,7 @@ int main(int argc, char *argv[])
     {
         for(int i=0;i<50;i++)
         {
-            buffer[i]=getc(fpi);
+            buffer[i]=fgetc(fpi);
             if(buffer[i]==' ')
             {
                 buffer[i]=' ';

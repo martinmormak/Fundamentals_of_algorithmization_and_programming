@@ -34,7 +34,7 @@ int main(int argc, char *argv[])
             }
             else if(buffer[i]==EOF)
             {
-                return -1;
+                return 0;
             }
         }
     }

@@ -11,8 +11,9 @@ int main(int argc, char *argv[])
     FILE *fp = fopen(argv[1],"r");
     if(fp==NULL)
     {
-        fprintf(stderr, "Error opening file %s!\n",argv[2]);
-        exit(EXIT_FAILURE);
+        printf("Error opening file %s!\n",argv[2]);
+        //exit(EXIT_FAILURE);
+        return -1;
     }
     char buffer[6];
     int count=48;

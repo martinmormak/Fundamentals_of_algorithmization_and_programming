@@ -11,14 +11,16 @@ int main(int argc, char *argv[])
     FILE *fpi = fopen(argv[1],"r");
     if(fpi==NULL)
     {
-        fprintf(stderr, "Error opening file %s!\n",argv[1]);
-        exit(EXIT_FAILURE);
+        printf("Error opening file %s!\n",argv[1]);
+        //exit(EXIT_FAILURE);
+        return -1;
     }
     FILE *fpo = fopen(argv[2],"w");
     if(fpo==NULL)
     {
-        fprintf(stderr, "Error opening file %s!\n",argv[2]);
-        exit(EXIT_FAILURE);
+        printf("Error opening file %s!\n",argv[2]);
+        //exit(EXIT_FAILURE);
+        return -1;
     }
     char buffer[50];
     while(buffer[0]!='S'||buffer[1]!='T'||buffer[2]!='A'||buffer[3]!='R'||buffer[4]!='T')

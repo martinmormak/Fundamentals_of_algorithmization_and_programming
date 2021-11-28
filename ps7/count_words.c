@@ -15,7 +15,7 @@ int main(int argc, char *argv[])
         return -1;
     }
     char buffer[6];
-    int count=48;
+    int count=0;
     for(int i=0;i<6;i++)
     {
         buffer[i]=fgetc(fp);
@@ -47,10 +47,27 @@ int main(int argc, char *argv[])
         }
         buffer[5]=fgetc(fp);
     }
-    char c= count;
+    char c;
+    int num;
     fclose(fp);
     FILE *fpp = fopen(argv[1],"w");
-    fputc(c,fpp);
+    if(count>9)
+    {
+        num=count/10;
+        c=48+num;
+        fputc(c,fpp);
+        num=count-num*10;
+        c=48+num;
+        fputc(c,fpp);
+
+    }
+    else
+    {
+        c=48+count;
+        fputc(c,fpp);
+
+    }
+    //fputc(c,fpp);
     fclose(fpp);
     //printf("%d",count);
 }

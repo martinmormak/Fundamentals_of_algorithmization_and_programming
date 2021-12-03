@@ -69,7 +69,7 @@ int main()
         nodelay(stdscr,TRUE);
         interaction(size,array);
         endwin();
-        printf("Press enter to continue");
+        printf("Press enter to continue.");
         while(getchar()!='\n');
     }while(level!=4);
     printf("Bey!\n");

@@ -1,1 +1,28 @@
 GROUP : B1
+
+Fundamentals of Algorithmization and Programming – Course Assignments
+
+This repository contains a set of assignments developed for the Fundamentals of Algorithmization and Programming course.
+
+The course is an introductory programming subject focused on developing basic skills in algorithm design and implementation using the C programming language.
+
+Course Focus
+
+The assignments are designed to practice core programming and algorithmic concepts, including:
+
+problem analysis and algorithm design
+implementation of solutions in C
+basic data structures (arrays, strings, etc.)
+control structures (loops, conditions)
+functions and modular programming
+debugging and testing simple programs
+Purpose of the Assignments
+
+The goal of this repository is to demonstrate practical understanding of:
+
+fundamental programming principles
+procedural programming in C
+solving algorithmic problems step by step
+translating theoretical algorithms into working code
+
+These tasks represent typical exercises from an introductory programming course and are used to build a strong foundation for more advanced software development subjects.
